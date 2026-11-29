@@ -1,0 +1,19 @@
+#short-video-accelerator-indicator {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  z-index: 2147483647;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  min-width: 190px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 28px;
+  border-radius: 9999px;
+  background: #1769e0;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+  color: #fff;
+  font: 700 15px/1.4 system-ui, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}

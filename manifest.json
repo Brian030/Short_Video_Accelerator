@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "short video accelerator",
+  "version": "1.4.1",
+  "description": "Hold Space to speed up Instagram videos, YouTube Shorts, and Threads videos. Release Space to restore the original speed.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "short video accelerator",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "24": "icons/icon24.png",
+      "32": "icons/icon32.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.instagram.com/*",
+        "https://instagram.com/*",
+        "https://*.youtube.com/*",
+        "https://*.threads.com/*",
+        "https://*.threads.net/*"
+      ],
+      "js": ["keyboard-guard.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*",
+        "https://instagram.com/*",
+        "https://*.youtube.com/*",
+        "https://*.threads.com/*",
+        "https://*.threads.net/*"
+      ],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
